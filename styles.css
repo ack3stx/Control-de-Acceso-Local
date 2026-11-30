@@ -1,0 +1,109 @@
+/* estilos de la app */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.topbar {
+  background-color: #2c3e50;
+  color: white;
+  padding: 10px 15px;
+  overflow: hidden;
+}
+.topbar h1 {
+  font-size: 20px;
+  margin: 0;
+  float: left;
+}
+.pill {
+  float: right;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background-color: gray;
+  margin-top: 2px;
+}
+.pill.on { background-color: green; }
+.pill.off { background-color: red; }
+
+main {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* cuadro de estado */
+.status {
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  background-color: white;
+}
+.status.ok { background-color: #4caf50; color: white; border-color: #3d8b40; }
+.status.err { background-color: #f44336; color: white; border-color: #d32f2f; }
+.status.warn { background-color: #ff9800; color: white; border-color: #e68a00; }
+.status-icon { display: none; }
+.status-title { font-size: 26px; font-weight: bold; }
+.status-detail { margin-top: 5px; font-size: 14px; }
+
+/* buscador */
+.search { display: flex; }
+.search input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+}
+button {
+  padding: 8px 14px;
+  font-size: 14px;
+  background-color: #3498db;
+  color: white;
+  border: 1px solid #2980b9;
+  cursor: pointer;
+}
+button:hover { background-color: #2980b9; }
+button:disabled { background-color: #bbb; border-color: #aaa; cursor: not-allowed; }
+button.danger { background-color: #e74c3c; border-color: #c0392b; }
+.search button { margin-left: 5px; }
+
+.meta { font-size: 12px; color: #777; }
+
+/* lista de resultados */
+.results { list-style: none; padding: 0; margin: 0 0 15px 0; background: white; }
+.results li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-top: none;
+}
+.results li:first-child { border-top: 1px solid #ddd; }
+.results li.active { background-color: #eaf4fc; }
+.results .name { font-weight: bold; }
+.results .sub { font-size: 12px; color: #777; }
+
+/* contadores */
+.stats { display: flex; margin-bottom: 15px; }
+.stats div {
+  flex: 1;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  margin-right: 5px;
+}
+.stats div:last-child { margin-right: 0; }
+.stats strong { display: block; font-size: 22px; }
+.stats span { font-size: 12px; color: #777; }
+
+/* historial */
+.log { background: white; border: 1px solid #ccc; padding: 10px; }
+.log h2 { font-size: 16px; margin-top: 0; }
+.log ul { padding-left: 20px; max-height: 200px; overflow-y: auto; font-size: 13px; }
+.log li { margin-bottom: 4px; }
+.actions button { margin-right: 5px; margin-top: 5px; }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Terminal de control de acceso local offline con IndexedDB">
+  <title>Control de Acceso</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Control de Acceso</h1>
+    <span id="net" class="pill">…</span>
+  </header>
+
+  <main>
+    <!-- Pantalla de resultado: cambia de color según validación -->
+    <section id="status" class="status idle" aria-live="assertive">
+      <div id="statusIcon" class="status-icon"></div>
+      <div id="statusTitle" class="status-title">Listo para validar</div>
+      <div id="statusDetail" class="status-detail">Busca por nombre o folio</div>
+    </section>
+
+    <form id="searchForm" class="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Nombre o folio (ej. 1024)" aria-label="Buscar invitado" autofocus>
+      <button type="submit">Validar</button>
+    </form>
+    <p class="meta"><span id="timing">—</span> · <span id="count">0</span> resultados</p>
+
+    <ul id="results" class="results"></ul>
+
+    <section class="stats">
+      <div><strong id="sTotal">0</strong><span>Invitados</span></div>
+      <div><strong id="sIn">0</strong><span>Ingresaron</span></div>
+      <div><strong id="sPend">0</strong><span>Pendientes</span></div>
+    </section>
+
+    <section class="log">
+      <h2>Últimos accesos</h2>
+      <ul id="log"></ul>
+      <div class="actions">
+        <button id="exportBtn" type="button">Exportar CSV</button>
+        <button id="resetBtn" type="button" class="danger">Reiniciar evento</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
